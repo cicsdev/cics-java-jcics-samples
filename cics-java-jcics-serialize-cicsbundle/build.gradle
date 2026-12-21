@@ -1,11 +1,11 @@
 plugins {
-    id 'com.ibm.cics.bundle' version "1.0.8"    
+    id 'com.ibm.cics.bundle' version "1.0.13"   
 }
 
 description = 'CICS Java JCICS serialize sample - CICS bundle'
 
 dependencies {
-    cicsBundlePart project(path: ':cics-java-jcics-serialize-app', configuration: 'archives')
+    cicsBundlePart project(path: ':cics-java-jcics-serialize-app', configuration: 'jarElements')
 }
 
 cicsBundle {
@@ -15,3 +15,9 @@ cicsBundle {
 }
 
 
+
+// Gradle 9: 'assemble' no longer builds custom configuration artifacts, and
+// cics-bundle-gradle 1.0.13 does not yet declare this itself, so link it explicitly.
+tasks.named('assemble') {
+    dependsOn tasks.named('packageCICSBundle')
+}
