@@ -20,6 +20,9 @@ dependencies {
     // JCICS library 
     compileOnly("com.ibm.cics:com.ibm.cics.server")
     
+    // IByteBuffer is referenced by the Program.link overloads in newer JCICS versions, javac needs it to compile
+    compileOnly("com.ibm.record:com.ibm.record:1.100.0")
+    
     //Compile using the IRG generated JAR from the local dir    
     implementation("com.ibm.cicsdev:cics-java-jcics-edupgm:1.0")
     
@@ -34,4 +37,13 @@ jar {
       include '**.jar'
       into "lib"
       }
+}
+
+// Consumable configuration exposing only the JAR to the CICS bundle project
+configurations {
+    jarElements {
+        canBeResolved = false
+        canBeConsumed = true
+        outgoing.artifact(tasks.named('jar'))
+    }
 }
