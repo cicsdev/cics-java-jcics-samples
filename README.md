@@ -31,7 +31,7 @@ CICS resource defintions.
 
 ## Pre-requisites
 
-* IBM CICS TS V5.5 or later
+* IBM CICS TS V5.6 or later
 * IBM Semeru Runtime Certified Edition Version 17.0 or later on the workstation
 * IBM Semeru Runtime Certified Edition Version 17.0 or later on z/OS
 * Either Gradle or Apache Maven on the workstation (optional if using Wrappers)
@@ -40,16 +40,26 @@ CICS resource defintions.
 
 ## Downloading
 
-- Download the sample as a [ZIP](https://github.com/cicsdev/cics-java-jcics-samples/archive/refs/heads/main.zip) and unzip onto the workstation **or** clone the repository using a git client.
+- Download the sample as a [ZIP](https://github.com/cicsdev/cics-java-jcics-samples/archive/refs/heads/main.zip) and unzip onto your workstation 
+
+**or** 
+
+- clone the repository using a git client.
 
 
 
 ## Building
-The sample includes Eclipse project configurations, Gradle and Maven build files and Gradle/Maven Wrappers offering a wide range of build options with the tooling and IDE of your choice. 
+The sample includes: 
+- Eclipse project configurations, 
+- Gradle and Maven build files 
+- Gradle and Maven Wrappers 
+
+offering a wide range of build options with the tooling and IDE of your choice. 
 
 Choose from the following 2 main approaches:
 
-1. Use the command line to drive the supplied Gradle or Apache Maven Wrappers, this means there is no requirement for Gradle, Maven, Eclipse, or CICS Explorer SDK to be installed.
+1. Use the command line to drive the supplied Gradle or Apache Maven Wrappers,
+    - this means there is no requirement for Gradle, Maven, Eclipse, or CICS Explorer SDK to be installed.
 2. Use the built-in Eclipse and CICS Explorer SDK capability
 
 ### Option 1a - Building with Gradle
@@ -108,21 +118,17 @@ To import the sample into Eclipse either
 2. Use the **File > Import > Existing Projects into Workspace** wizard and select the expanded zip archive directory as the root directory. 
 Ensure you check "Search for nested projects", and do not select **Copy projects into workspace**
 
-The sample comes pre-configured for use with Java 17 and the CICS TS V5.5 Target Platform. When you initially import the project to your IDE, if your IDE is not configured for Java 17, or does not have CICS Explorer SDK installed with the correct *Target Platform* set, you might experience local project compile errors. 
+The sample comes pre-configured for use with Java 17 and the CICS TS V5.6 Target Platform. When you initially import the project to your IDE, if your IDE is not configured for Java 17, or does not have CICS Explorer SDK installed with the correct *Target Platform* set, you might experience local project compile errors. 
 
 To resolve build issues:
 * Ensure you have the latest CICS Explorer SDK plug-in installed
 * Set the CICS TS Target Platform to your intended CICS target version (Hint: **Window > Preferences > Plug-in Development > Target Platform > Add > Template > Other...**) 
 * Configure the Project's build-path, and Application Project settings to use your preferred JDK and Java compiler settings
-* The TS, TD, VSAM and LINK sample projects manipulate byte-oriented record structures using Java classes
-generated using the IBM Record Generator for Java. The generated classes can be found packaged in a JAR
-file, found in the `lib/` subdirectory of the relevant project and are also packaged in a local Maven repository
-to support the Maven and Gradle builds. Only the compiled helper classes are
-required to compile and run the application, however, the generated source files are included for reference.
-If you are manually adding source files to your Eclipse development environment, you will need to add the relevant
-generated JAR file to the build path using the project context menu
-**Build Path** -> **Configure Build Path** -> **Libraries**.
----
+* The TS, TD, VSAM and LINK sample projects manipulate byte-oriented record structures using Java classes generated using the IBM Record Generator for Java. 
+    * The generated classes can be found packaged in a JAR file, found in the `lib/` subdirectory of the relevant project, and are also packaged in a local Maven repository to support the Maven and Gradle builds. 
+    * Only the compiled helper classes are required to compile and run the application, however, the generated source files are included for reference.
+    * If you are manually adding source files to your Eclipse development environment, you will need to add the relevant generated JAR file to the build path using the project context menu **Build Path** -> **Configure Build Path** -> **Libraries**.
+
 
 
 ## Configuration

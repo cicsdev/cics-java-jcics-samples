@@ -26,3 +26,12 @@ jar {
         from 'META-INF/MANIFEST.MF'
     }
 }
+
+// Consumable configuration exposing only the JAR to the CICS bundle project
+configurations {
+    jarElements {
+        canBeResolved = false
+        canBeConsumed = true
+        outgoing.artifact(tasks.named('jar'))
+    }
+}

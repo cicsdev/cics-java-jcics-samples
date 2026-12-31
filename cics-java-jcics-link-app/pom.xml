@@ -19,6 +19,14 @@
             <artifactId>com.ibm.cics.server</artifactId>
         </dependency>
         
+        <!-- IByteBuffer is referenced by the Program.link overloads in newer JCICS versions, javac needs it to compile -->
+        <dependency>
+            <groupId>com.ibm.record</groupId>
+            <artifactId>com.ibm.record</artifactId>
+            <version>1.100.0</version>
+            <scope>provided</scope>
+        </dependency>
+        
         <!--IRG Generated JAR from local repo -->
         <dependency>
             <groupId>com.ibm.cicsdev</groupId>
